@@ -1,0 +1,128 @@
+<!DOCTYPE HTML>
+<!--
+	Prologue by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Tina Berghöfer - Kunst aus Wien</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/custom.css" />
+		<link rel="icon" type="image/png" href="images/Logo_Blau.png">
+	</head>
+	<body class="is-preload">
+
+		<!-- Header -->
+			<div id="header">
+
+				<div class="top">
+
+					<!-- Logo -->
+						<div id="logo">
+							<span class="image avatar48"><img src="images/Logo_Weiß.png" alt="" /></span>
+							<h1 id="title">Tina Berghöfer</h1>
+						</div>
+
+					<!-- Nav -->
+						<nav id="nav">
+							<ul>
+								<li><a href="#top" id="top-link"><span class="icon solid fa-home">Intro</span></a></li>
+								<li><a href="#portfolio" id="portfolio-link"><span class="icon solid fa-th">Portfolio</span></a></li>
+								<li><a href="#Shop" id="Shop-link"><span class="icon solid fa-shopping-bag">Shop</span></a></li>
+								<li><a href="#About the Artist" id="About the Artist-link"><span class="icon solid fa-user">About the Artist</span></a></li>
+							</ul>
+						</nav>
+
+				</div>
+                <div class="bottom">
+		<!-- Social Icons -->
+  			<ul class="icons">
+				   	 <li><a href="https://art.tinaberghoefer.com" rel="noopener" class="icon solid fa-language"><span class="label">English</span></a></li>
+   				     <li><a href="https://www.etsy.com/shop/tinaberghoefer" target="_blank" rel="noopener" class="icon brands fa-etsy"><span class="label">Etsy</span></a></li>
+   				     <li><a href="https://www.instagram.com/art.tinaberghoefer" target="_blank" rel="noopener" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+   			         <li><a href="mailto:berghoefer.m@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+            </ul>
+			</div>
+				</div>
+
+		<!-- Main -->
+			<div id="main">
+
+				<!-- Shop -->
+					<section id="Shop" class="three">
+						<div class="container">
+
+							<header>
+								<h2>Shop</h2>
+							</header>
+
+							<!--
+							<a href="#" class="image featured"><img src="images/pic08.jpg" alt="" /></a>
+							-->
+
+							<div class="row grid-portfolio">
+								<article class="item">
+									<div class="image fit"><img src="images/Foto1.png" alt="" /></div>
+									<header>
+										<h3>Gemälde "Duality", 10x10cm, Gouache auf Leinwand</h3>
+									</header>
+								</article>
+								<article class="item">
+									<div class="image fit"><img src="images/Foto2.png" alt="" /></div>
+									<header>
+										<h3>Print "Pflänzchen", A5</h3>
+									</header>
+								</article>
+								<article class="item">
+									<div class="image fit"><img src="images/Foto3.png" alt="" /></div>
+									<header>
+										<h3>Jahreskalender 2027 "Kiss", A4</h3>
+									</header>
+								</article>
+							<article class="item">
+									<div class="image fit"><img src="images/Foto4.png" alt="" /></div>
+									<header>
+										<h3>Weihnachtskarte "Footsteps"</h3>
+									</header>
+								</article>
+								<article class="item">
+									<div class="image fit"><img src="images/Foto5.png" alt="" /></div>
+									<header>
+										<h3>Lesezeichen "Handy"</h3>
+									</header>
+								</article>
+								<article class="item">
+									<div class="image fit"><img src="images/Foto6.png" alt="" /></div>
+									<header>
+										<h3>Sticker "Rain"</h3>
+									</header>
+								</article>
+								</div>
+
+		
+				</div> <!-- Ende #main -->
+		
+		<!-- Footer -->
+			<div id="footer">
+
+				<!-- Copyright -->
+				<ul class="copyright">
+					<li>&copy; Martina Berghöfer. All rights reserved.</li><li><a href="impressum.html">Impressum</a></li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+				</ul>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
