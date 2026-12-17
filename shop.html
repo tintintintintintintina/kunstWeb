@@ -69,39 +69,160 @@
 									<header>
 										<h3>Gemälde "Duality", 10x10cm, Gouache auf Leinwand</h3>
 									</header>
+									<button class="buy-button" onclick="addToCart(1)"> In den Warenkorb </button>
 								</article>
+								
 								<article class="item">
 									<div class="image fit"><img src="images/Foto2.png" alt="" /></div>
 									<header>
 										<h3>Print "Pflänzchen", A5</h3>
 									</header>
+									<button class="buy-button" onclick="addToCart(2)"> In den Warenkorb </button>
 								</article>
 								<article class="item">
 									<div class="image fit"><img src="images/Foto3.png" alt="" /></div>
 									<header>
 										<h3>Jahreskalender 2027 "Kiss", A4</h3>
 									</header>
+									<button class="buy-button" onclick="addToCart(3)"> In den Warenkorb </button>
 								</article>
 							<article class="item">
 									<div class="image fit"><img src="images/Foto4.png" alt="" /></div>
 									<header>
 										<h3>Weihnachtskarte "Footsteps"</h3>
 									</header>
+								<button class="buy-button" onclick="addToCart(4)"> In den Warenkorb </button>
 								</article>
 								<article class="item">
 									<div class="image fit"><img src="images/Foto5.png" alt="" /></div>
 									<header>
 										<h3>Lesezeichen "Handy"</h3>
 									</header>
+								<button class="buy-button" onclick="addToCart(5)"> In den Warenkorb </button>
 								</article>
 								<article class="item">
 									<div class="image fit"><img src="images/Foto6.png" alt="" /></div>
 									<header>
 										<h3>Sticker "Rain"</h3>
 									</header>
+									<button class="buy-button" onclick="addToCart(6)"> In den Warenkorb </button>
 								</article>
 								</div>
 
+
+    <!-- Main -->
+    <div id="main">
+
+        <!-- Shop -->
+        <section id="Shop" class="three">
+            <div class="container">
+
+                <header>
+                    <h2>Shop</h2>
+                </header>
+
+                <div class="row grid-portfolio">
+
+                    <article class="item">
+                        <div class="image fit">
+                            <img src="images/Foto1.png" alt="Gemälde Duality" />
+                        </div>
+                        <header>
+                            <h3>Gemälde "Duality", 10x10cm, Gouache auf Leinwand</h3>
+                            <p>€ PREIS</p>
+                            <button class="buy-button" onclick="addToCart(1)">
+                                In den Warenkorb
+                            </button>
+                        </header>
+                    </article>
+
+                    <article class="item">
+                        <div class="image fit">
+                            <img src="images/Foto2.png" alt="Print Pflänzchen" />
+                        </div>
+                        <header>
+                            <h3>Print "Pflänzchen", A5</h3>
+                            <p>€ PREIS</p>
+                            <button class="buy-button" onclick="addToCart(2)">
+                                In den Warenkorb
+                            </button>
+                        </header>
+                    </article>
+
+                    <article class="item">
+                        <div class="image fit">
+                            <img src="images/Foto3.png" alt="Jahreskalender Kiss" />
+                        </div>
+                        <header>
+                            <h3>Jahreskalender 2027 "Kiss", A4</h3>
+                            <p>€ PREIS</p>
+                            <button class="buy-button" onclick="addToCart(3)">
+                                In den Warenkorb
+                            </button>
+                        </header>
+                    </article>
+
+                    <article class="item">
+                        <div class="image fit">
+                            <img src="images/Foto4.png" alt="Weihnachtskarte Footsteps" />
+                        </div>
+                        <header>
+                            <h3>Weihnachtskarte "Footsteps"</h3>
+                            <p>€ PREIS</p>
+                            <button class="buy-button" onclick="addToCart(4)">
+                                In den Warenkorb
+                            </button>
+                        </header>
+                    </article>
+
+                    <article class="item">
+                        <div class="image fit">
+                            <img src="images/Foto5.png" alt="Lesezeichen Handy" />
+                        </div>
+                        <header>
+                            <h3>Lesezeichen "Handy"</h3>
+                            <p>€ PREIS</p>
+                            <button class="buy-button" onclick="addToCart(5)">
+                                In den Warenkorb
+                            </button>
+                        </header>
+                    </article>
+
+                    <article class="item">
+                        <div class="image fit">
+                            <img src="images/Foto6.png" alt="Sticker Rain" />
+                        </div>
+                        <header>
+                            <h3>Sticker "Rain"</h3>
+                            <p>€ PREIS</p>
+                            <button class="buy-button" onclick="addToCart(6)">
+                                In den Warenkorb
+                            </button>
+                        </header>
+                    </article>
+
+                </div>
+
+    <!-- Warenkorb -->
+    <div id="cart" class="shop-cart">
+
+        <h3>Mein Warenkorb (<span id="cart-count">0</span>)</h3>
+
+        <div id="cart-items">
+            Dein Warenkorb ist noch leer.
+        </div>
+
+        <div class="cart-total">
+            Gesamt: <strong id="cart-total">0.00 €</strong>
+        </div>
+
+        <p>Versandkosten inklusive.</p>
+
+        <button id="checkout-button"
+                onclick="checkout()"
+                disabled>
+            Mit PayPal bezahlen
+        </button>
 		
 				</div> <!-- Ende #main -->
 		
