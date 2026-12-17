@@ -13,7 +13,15 @@
 		<link rel="stylesheet" href="assets/css/custom.css" />
 		<link rel="icon" type="image/png" href="images/Logo_Blau.png">
 	</head>
-	<body class="is-preload">
+	
+<button id="cart-toggle" class="cart-toggle"
+        type="button" aria-label="Warenkorb öffnen"
+        aria-expanded="false">
+    <span class="icon solid fa-shopping-bag"></span>
+    <span id="cart-count" class="cart-count">0</span>
+</button>
+
+<div id="cart-backdrop" class="cart-backdrop" hidden></div>
 
 		<!-- Header -->
 			<div id="header">
@@ -147,14 +155,21 @@
                 </div>
 
     <!-- Warenkorb -->
-    <div id="cart" class="shop-cart">
+    <div id="cart" class="shop-cart" hidden>
 
-        <h3>Mein Warenkorb (<span id="cart-count">0</span>)</h3>
+    <div class="cart-header">
+        <h3>Warenkorb</h3>
+        <button id="cart-close" class="cart-close"
+                type="button" aria-label="Warenkorb schließen">
+            &times;
+        </button>
+    </div>
 
-        <div id="cart-items">
-            Dein Warenkorb ist noch leer.
-        </div>
+    <div id="cart-items">
+        Dein Warenkorb ist noch leer.
+    </div>
 
+    <div class="cart-footer">
         <div class="cart-total">
             Gesamt: <strong id="cart-total">0.00 €</strong>
         </div>
@@ -162,11 +177,12 @@
         <p>Keine Versandkosten österreichweit.</p>
 
         <button id="checkout-button"
-                onclick="checkout()"
-                disabled>
-            Mit PayPal bezahlen
+                onclick="checkout()" disabled>
+            Zur Kasse
         </button>
-					</div>
+    </div>
+
+</div>
 		
 				</div> <!-- Ende #main -->
 							</div>
