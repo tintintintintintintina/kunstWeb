@@ -119,6 +119,7 @@ function renderCart() {
 
   totalElement.textContent = total.toFixed(2) + ' €';
   countElement.textContent = count;
+  countElement.hidden = count === 0;
 
   checkoutButton.disabled = count === 0;
 
