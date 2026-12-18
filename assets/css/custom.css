@@ -235,3 +235,79 @@
         padding: 20px;
     }
 }
+
+
+/* Kategorienraster */
+
+#kategorien .item {
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Kategoriebilder */
+
+#kategorien .item .image {
+    display: block;
+    margin: 0;
+}
+
+#kategorien .item img {
+    display: block;
+    width: 100%;
+    transition: filter 0.3s ease;
+}
+
+/* Kategorienamen auf dem Bild */
+
+#kategorien .item header {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Schrift */
+
+#kategorien .item header h3,
+#kategorien .item header h3 a {
+    color: #ffffff;
+    font-size: 1.3em;
+    font-weight: 300;
+    text-decoration: none;
+    border: none;
+    margin: 0;
+}
+
+/* Hover-Effekt */
+
+#kategorien .item:hover img,
+#kategorien .item:focus-within img {
+    filter: brightness(50%);
+}
+
+#kategorien .item:hover header,
+#kategorien .item:focus-within header {
+    opacity: 1;
+}
+
+/* Darstellung auf Touchscreens */
+
+@media (hover: none) {
+    #kategorien .item img {
+        filter: brightness(65%);
+    }
+
+    #kategorien .item header {
+        opacity: 1;
+    }
+}
+
