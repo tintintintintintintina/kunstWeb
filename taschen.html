@@ -1,0 +1,231 @@
+<!DOCTYPE HTML>
+<!--
+	Prologue by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Tina Berghöfer - Kunst aus Wien</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/custom.css" />
+		<link rel="icon" type="image/png" href="images/Logo_Blau.png">
+	</head>
+	
+<button id="cart-toggle" class="cart-toggle"
+        type="button" aria-label="Warenkorb öffnen"
+        aria-expanded="false">
+    <span class="icon solid fa-shopping-bag"></span>
+<span id="cart-count" class="cart-count" hidden>0</span>
+</button>
+
+<div id="cart-backdrop" class="cart-backdrop" hidden></div>
+
+		<!-- Header -->
+			<div id="header">
+
+				<div class="top">
+
+					<!-- Logo -->
+						<div id="logo">
+							<span class="image avatar48"><img src="images/Logo_Weiß.png" alt="" /></span>
+							<h1 id="title">Tina Berghöfer</h1>
+						</div>
+
+<!-- Nav -->
+<nav id="nav">
+    <ul>
+        <li><a href="originale.html">
+            <span class="icon solid fa-paint-brush">Originale Kunst</span>
+        </a></li>
+
+        <li><a href="prints.html">
+            <span class="icon solid fa-image">Art Prints</span>
+        </a></li>
+
+        <li><a href="karten.html">
+            <span class="icon solid fa-envelope">Karten &amp; Co.</span>
+        </a></li>
+
+        <li><a href="fashion.html">
+            <span class="icon solid fa-tshirt">Fashion</span>
+        </a></li>
+
+        <li><a href="taschen.html">
+            <span class="icon solid fa-shopping-bag">Taschen</span>
+        </a></li>
+
+        <li><a href="kleinigkeiten.html">
+            <span class="icon solid fa-star">Kleinigkeiten</span>
+        </a></li>
+    </ul>
+</nav>
+
+				</div>
+                <div class="bottom">
+		<!-- Social Icons -->
+  			<ul class="icons">
+				   	 <li><a href="https://art.tinaberghoefer.com" rel="noopener" class="icon solid fa-language"><span class="label">English</span></a></li>
+   				     <li><a href="https://www.etsy.com/shop/tinaberghoefer" target="_blank" rel="noopener" class="icon brands fa-etsy"><span class="label">Etsy</span></a></li>
+   				     <li><a href="https://www.instagram.com/art.tinaberghoefer" target="_blank" rel="noopener" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+   			         <li><a href="mailto:berghoefer.m@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+            </ul>
+			</div>
+				</div>
+
+		<!-- Main -->
+			<div id="main">
+				
+				
+				<!-- Shop -->
+					<section id="Shop" class="three">
+						<div class="container">
+
+							<header>
+								<h2>Fashion</h2>
+							</header>
+
+							<!--
+							<a href="#" class="image featured"><img src="images/pic08.jpg" alt="" /></a>
+							-->
+							<header>
+								<h3> Dies ist eine Shop-Demo. Echte Bestellungen sind noch nicht möglich.</h3></header>
+							
+							<div class="row grid-portfolio">
+                    <article class="item">
+                        <div class="image fit">
+                            <img src="images/Foto1.png" alt="Gemälde Duality" />
+                        </div>
+                        <header>
+                            <h3>Gemälde "Duality", 10x10cm, Gouache auf Leinwand</h3>
+                            <p>€ 30</p>
+                            <button class="buy-button" onclick="addToCart(1)">
+                                In den Warenkorb
+                            </button>
+                        </header>
+                    </article>
+
+                    <article class="item">
+                        <div class="image fit">
+                            <img src="images/Foto2.png" alt="Print Pflänzchen" />
+                        </div>
+                        <header>
+                            <h3>Print "Pflänzchen", A5</h3>
+                            <p>€ 10</p>
+                            <button class="buy-button" onclick="addToCart(2)">
+                                In den Warenkorb
+                            </button>
+                        </header>
+                    </article>
+
+                    <article class="item">
+                        <div class="image fit">
+                            <img src="images/Foto3.png" alt="Jahreskalender Kiss" />
+                        </div>
+                        <header>
+                            <h3>Jahreskalender 2027 "Kiss", A4</h3>
+                            <p>€ 10</p>
+                            <button class="buy-button" onclick="addToCart(3)">
+                                In den Warenkorb
+                            </button>
+                        </header>
+                    </article>
+
+                    <article class="item">
+                        <div class="image fit">
+                            <img src="images/Foto4.png" alt="Weihnachtskarte Footsteps" />
+                        </div>
+                        <header>
+                            <h3>Weihnachtskarte "Footsteps"</h3>
+                            <p>€ 5</p>
+                            <button class="buy-button" onclick="addToCart(4)">
+                                In den Warenkorb
+                            </button>
+                        </header>
+                    </article>
+
+                    <article class="item">
+                        <div class="image fit">
+                            <img src="images/Foto5.png" alt="Lesezeichen Handy" />
+                        </div>
+                        <header>
+                            <h3>Lesezeichen "Handy"</h3>
+                            <p>€ 5</p>
+                            <button class="buy-button" onclick="addToCart(5)">
+                                In den Warenkorb
+                            </button>
+                        </header>
+                    </article>
+
+                    <article class="item">
+                        <div class="image fit">
+                            <img src="images/Foto6.png" alt="Sticker Rain" />
+                        </div>
+                        <header>
+                            <h3>Sticker "Rain"</h3>
+                            <p>€ 1</p>
+                            <button class="buy-button" onclick="addToCart(6)">
+                                In den Warenkorb
+                            </button>
+                        </header>
+                    </article>
+
+                </div>
+
+    <!-- Warenkorb -->
+    <div id="cart" class="shop-cart" hidden>
+
+    <div class="cart-header">
+        <h3>Warenkorb</h3>
+        <button id="cart-close" class="cart-close"
+                type="button" aria-label="Warenkorb schließen">
+            &times;
+        </button>
+    </div>
+
+    <div id="cart-items">
+        Dein Warenkorb ist noch leer.
+    </div>
+
+    <div class="cart-footer">
+        <div class="cart-total">
+            Gesamt: <strong id="cart-total">0.00 €</strong>
+        </div>
+
+        <p>Keine Versandkosten österreichweit.</p>
+
+        <button id="checkout-button"
+                onclick="checkout()" disabled>
+            Zur Kasse
+        </button>
+    </div>
+
+</div>
+		
+				</div> <!-- Ende #main -->
+							</div>
+		
+		<!-- Footer -->
+			<div id="footer">
+
+				<!-- Copyright -->
+				<ul class="copyright">
+					<li>&copy; Martina Berghöfer. All rights reserved.</li><li><a href="impressum.html">Impressum</a></li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+				</ul>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+			<script src="assets/js/shop.js"></script>
+
+	</body>
+</html>
