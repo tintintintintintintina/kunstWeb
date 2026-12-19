@@ -311,3 +311,86 @@
     }
 }
 
+
+/* Ausklappbares Shop-Menü */
+
+#nav .shop-menu {
+    position: relative;
+}
+
+#nav .shop-menu-heading {
+    position: relative;
+}
+
+/* Pfeil neben Shop */
+
+#nav .shop-menu-toggle {
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    background: transparent !important;
+    background-image: none !important;
+    border: none;
+    box-shadow: none;
+    padding: 8px;
+    width: auto;
+    height: auto;
+    line-height: 1;
+    cursor: pointer;
+    font-size: 11px;
+    color: #888 !important;
+}
+
+/* Türkis beim Hovern */
+
+#nav .shop-menu-toggle:hover,
+#nav .shop-menu-toggle:hover .icon::before {
+    color: #8ebebc !important;
+}
+
+/* Pfeil beim Ausklappen drehen */
+
+#nav .shop-menu-toggle .icon {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+#nav .shop-menu-toggle[aria-expanded="true"] .icon {
+    transform: rotate(180deg);
+}
+
+/* Untermenü */
+
+#nav .shop-submenu {
+    margin: 0;
+    padding: 5px 0 10px 0;
+    list-style: none;
+    background: rgba(0, 0, 0, 0.08);
+}
+
+#nav .shop-submenu[hidden] {
+    display: none !important;
+}
+
+/* Kategorien */
+
+#nav .shop-submenu li {
+    margin: 0;
+    padding: 0;
+}
+
+#nav .shop-submenu li a {
+    display: block;
+    padding: 6px 45px 6px 15px;
+    font-size: 0.8em;
+    font-weight: 300;
+    color: #aaa;
+    text-align: right;
+    border: none;
+    transition: color 0.2s ease;
+}
+
+#nav .shop-submenu li a:hover {
+    color: #8ebebc;
+}
