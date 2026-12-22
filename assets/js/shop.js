@@ -1,4 +1,4 @@
-alert('Shop JavaScript funktioniert');
+
 // Bisherige Produkte
 
 const products = [
@@ -282,6 +282,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function checkout() {
   alert('Dies ist eine Shop-Demo. Echte Bestellungen sind noch nicht möglich.');
-}
-icht möglich.');
 }
