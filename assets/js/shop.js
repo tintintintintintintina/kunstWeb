@@ -1,4 +1,4 @@
-
+alert('Shop JavaScript funktioniert');
 // Bisherige Produkte
 
 const products = [
