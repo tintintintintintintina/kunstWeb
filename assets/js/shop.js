@@ -21,39 +21,18 @@ const printPrices = {
 };
 
 
-// Art Prints und verfügbare Größen
-
-const prints = [
-  { id: 101, name: 'Handy', image: 'Handy.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 102, name: 'Pressure', image: 'Pressure.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 103, name: 'Selbstporträt', image: 'Selbstportraet.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 104, name: 'Love', image: 'Love.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 105, name: 'Verbunden', image: 'Verbunden.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 106, name: 'Rain', image: 'Rain.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 107, name: 'Sockenmonster', image: 'Sockenmonster.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 108, name: 'Verweht', image: 'Verweht.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 109, name: 'Meerjungfrau', image: 'Meerjungfrau.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 110, name: 'Ink', image: 'Ink.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 111, name: 'Happy', image: 'Happy.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 112, name: 'Blooming', image: 'Blooming.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 113, name: 'Luft', image: 'Luft.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 114, name: 'Leben', image: 'Leben.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 115, name: 'Pflänzchen', image: 'Pflaenzchen.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 116, name: 'Kiss', image: 'Kiss.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 117, name: 'Sea World', image: 'Sea World.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 118, name: 'Waldbrand', image: 'Waldbrand.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 119, name: 'Schlangenkopf', image: 'Schlangenkopf.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 120, name: 'Wal', image: 'Wal.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 121, name: 'White Whale', image: 'White Whale2.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 122, name: 'Tentakel', image: 'Tentakel.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 123, name: 'Himmel', image: 'Himmel.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] },
-  { id: 124, name: 'Geist', image: 'Geist.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] }
-];
-
-
 // Warenkorb aus dem Browser laden
 
-let cart = JSON.parse(localStorage.getItem('cart')) || [];
+let cart = [];
+
+try {
+  const savedCart = JSON.parse(localStorage.getItem('cart'));
+  if (Array.isArray(savedCart)) {
+    cart = savedCart;
+  }
+} catch (error) {
+  console.warn('Warenkorb konnte nicht geladen werden.', error);
+}
 
 
 // Preis formatieren
@@ -63,113 +42,48 @@ function formatPrice(price) {
 }
 
 
-// Art-Print-Raster erstellen
+// Größe eines Art Prints auswählen
 
-function renderPrints() {
+function selectSize(button) {
 
-  const grid = document.getElementById('prints-grid');
+  const article = button.closest('.print-item');
+  const size = button.textContent.trim();
 
-  if (!grid) return;
-
-  grid.innerHTML = '';
-
-  prints.forEach(print => {
-
-    let selectedSize = print.sizes[0];
-
-    const article = document.createElement('article');
-    article.className = 'item print-item';
-
-    article.innerHTML = `
-      <div class="image fit">
-        <img src="images/${print.image}" alt="${print.name}" />
-      </div>
-
-      <header>
-        <h3>"${print.name}"</h3>
-
-        <div class="print-sizes"></div>
-
-        <p class="print-price">
-          ${formatPrice(printPrices[selectedSize])}
-        </p>
-
-        <button type="button" class="print-add">
-          Zum Warenkorb hinzufügen
-        </button>
-      </header>
-    `;
-
-    const sizeContainer = article.querySelector('.print-sizes');
-    const priceElement = article.querySelector('.print-price');
-
-    print.sizes.forEach(size => {
-
-      const button = document.createElement('button');
-
-      button.type = 'button';
-      button.className = 'size-button';
-      button.textContent = size;
-
-      button.setAttribute('aria-pressed', String(size === selectedSize));
-
-      if (size === selectedSize) {
-        button.classList.add('selected');
-      }
-
-      button.addEventListener('click', () => {
-
-        selectedSize = size;
-
-        sizeContainer.querySelectorAll('button').forEach(btn => {
-          btn.classList.remove('selected');
-          btn.setAttribute('aria-pressed', 'false');
-        });
-
-        button.classList.add('selected');
-        button.setAttribute('aria-pressed', 'true');
-
-        priceElement.textContent =
-          formatPrice(printPrices[selectedSize]);
-
-      });
-
-      sizeContainer.appendChild(button);
-
-    });
-
-    article.querySelector('.print-add')
-      .addEventListener('click', () => {
-        addPrintToCart(print.id, selectedSize);
-      });
-
-    grid.appendChild(article);
-
+  article.querySelectorAll('.size-button').forEach(btn => {
+    btn.classList.remove('selected');
+    btn.setAttribute('aria-pressed', 'false');
   });
+
+  button.classList.add('selected');
+  button.setAttribute('aria-pressed', 'true');
+
+  article.querySelector('.print-price').textContent =
+    formatPrice(printPrices[size]);
 
 }
 
 
 // Art Print zum Warenkorb hinzufügen
 
-function addPrintToCart(id, size) {
+function addPrintToCart(button) {
 
-  const print = prints.find(p => p.id === id);
+  const article = button.closest('.print-item');
+  const selected = article.querySelector('.size-button.selected');
 
-  if (!print || !print.sizes.includes(size)) return;
+  if (!selected) return;
 
-  // Jede Größe erhält eine eigene Artikelnummer
+  const size = selected.textContent.trim();
+  const name = article.dataset.name;
+  const id = article.dataset.id + '-' + size;
 
-  const variantId = id + '-' + size;
-
-  const existing = cart.find(p => p.id === variantId);
+  const existing = cart.find(p => p.id === id);
 
   if (existing) {
     existing.quantity++;
   } else {
     cart.push({
-      id: variantId,
-      name: 'Art Print "' + print.name + '", ' + size,
+      id: id,
+      name: 'Art Print "' + name + '", ' + size,
       price: printPrices[size],
       quantity: 1
     });
@@ -183,22 +97,18 @@ function addPrintToCart(id, size) {
 // Warenkorb öffnen
 
 function openCart() {
-
   document.getElementById('cart').hidden = false;
   document.getElementById('cart-backdrop').hidden = false;
   document.getElementById('cart-toggle').setAttribute('aria-expanded', 'true');
-
 }
 
 
 // Warenkorb schließen
 
 function closeCart() {
-
   document.getElementById('cart').hidden = true;
   document.getElementById('cart-backdrop').hidden = true;
   document.getElementById('cart-toggle').setAttribute('aria-expanded', 'false');
-
 }
 
 
@@ -226,11 +136,8 @@ function addToCart(id) {
 // Produkt entfernen
 
 function removeFromCart(id) {
-
   cart = cart.filter(p => p.id !== id);
-
   renderCart();
-
 }
 
 
@@ -256,8 +163,6 @@ function changeQuantity(id, amount) {
 // Warenkorb aktualisieren
 
 function renderCart() {
-
-  localStorage.setItem('cart', JSON.stringify(cart));
 
   const container = document.getElementById('cart-items');
   const totalElement = document.getElementById('cart-total');
@@ -308,7 +213,6 @@ function renderCart() {
     remove.onclick = () => removeFromCart(item.id);
 
     row.append(name, quantity, price, remove);
-
     container.appendChild(row);
 
   });
@@ -318,11 +222,16 @@ function renderCart() {
   }
 
   totalElement.textContent = formatPrice(total);
-
   countElement.textContent = count;
   countElement.hidden = count === 0;
 
   checkoutButton.disabled = count === 0;
+
+  try {
+    localStorage.setItem('cart', JSON.stringify(cart));
+  } catch (error) {
+    console.warn('Warenkorb konnte nicht gespeichert werden.', error);
+  }
 
 }
 
@@ -331,7 +240,22 @@ function renderCart() {
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  renderPrints();
+  // Anfangspreise der Art Prints aktualisieren
+
+  document.querySelectorAll('.print-item').forEach(article => {
+
+    const selected =
+      article.querySelector('.size-button.selected') ||
+      article.querySelector('.size-button');
+
+    if (selected) {
+      selectSize(selected);
+    }
+
+  });
+
+  // Warenkorb initialisieren
+
   renderCart();
 
   const toggle = document.getElementById('cart-toggle');
@@ -358,4 +282,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function checkout() {
   alert('Dies ist eine Shop-Demo. Echte Bestellungen sind noch nicht möglich.');
+}
+icht möglich.');
 }
