@@ -10,6 +10,7 @@ const products = [
   { id: 6, name: 'Sticker "Rain"', price: 10 }
 ];
 
+
 // Preise der Art Prints
 
 const printPrices = {
@@ -18,6 +19,7 @@ const printPrices = {
   A4: 15,
   A3: 25
 };
+
 
 // Art Prints und verfügbare Größen
 
@@ -48,15 +50,18 @@ const prints = [
   { id: 124, name: 'Geist', image: 'Geist.jpg', sizes: ['A6', 'A5', 'A4', 'A3'] }
 ];
 
+
 // Warenkorb aus dem Browser laden
 
 let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
 
 // Preis formatieren
 
 function formatPrice(price) {
   return price.toFixed(2).replace('.', ',') + ' €';
 }
+
 
 // Art-Print-Raster erstellen
 
@@ -144,6 +149,7 @@ function renderPrints() {
 
 }
 
+
 // Art Print zum Warenkorb hinzufügen
 
 function addPrintToCart(id, size) {
@@ -173,21 +179,28 @@ function addPrintToCart(id, size) {
 
 }
 
+
 // Warenkorb öffnen
 
 function openCart() {
+
   document.getElementById('cart').hidden = false;
   document.getElementById('cart-backdrop').hidden = false;
   document.getElementById('cart-toggle').setAttribute('aria-expanded', 'true');
+
 }
+
 
 // Warenkorb schließen
 
 function closeCart() {
+
   document.getElementById('cart').hidden = true;
   document.getElementById('cart-backdrop').hidden = true;
   document.getElementById('cart-toggle').setAttribute('aria-expanded', 'false');
+
 }
+
 
 // Normales Produkt hinzufügen
 
@@ -209,6 +222,7 @@ function addToCart(id) {
 
 }
 
+
 // Produkt entfernen
 
 function removeFromCart(id) {
@@ -218,6 +232,7 @@ function removeFromCart(id) {
   renderCart();
 
 }
+
 
 // Stückzahl verändern
 
@@ -236,6 +251,7 @@ function changeQuantity(id, amount) {
   }
 
 }
+
 
 // Warenkorb aktualisieren
 
@@ -310,6 +326,7 @@ function renderCart() {
 
 }
 
+
 // Initialisierung
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -336,10 +353,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
+
 // Checkout-Demo
 
 function checkout() {
   alert('Dies ist eine Shop-Demo. Echte Bestellungen sind noch nicht möglich.');
-}
-o. Echte Bestellungen sind noch nicht möglich.');
 }
