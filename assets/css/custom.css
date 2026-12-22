@@ -394,3 +394,22 @@
 #nav .shop-submenu li a:hover {
     color: #8ebebc;
 }
+/* Verlinktes Logo in der Sidebar */
+
+#logo {
+    text-align: right;
+}
+
+#logo .image {
+    position: relative;
+    display: inline-block;
+    top: auto;
+    left: auto;
+    right: auto;
+    border: none;
+    transition: opacity 0.3s ease;
+}
+
+#logo .image:hover {
+    opacity: 0.7;
+}
