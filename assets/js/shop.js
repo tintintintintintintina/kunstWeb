@@ -13,10 +13,10 @@ const products = [
 // Preise der Art Prints
 
 const printPrices = {
-  A6: 10,
+  A6: 5,
   A5: 10,
-  A4: 10,
-  A3: 10
+  A4: 15,
+  A3: 25
 };
 
 // Art Prints und verfügbare Größen
